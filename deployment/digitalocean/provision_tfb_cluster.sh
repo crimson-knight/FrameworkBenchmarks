@@ -174,21 +174,22 @@ create_droplet "${PREFIX}-client" "${CLIENT_SIZE}" "client"
 create_droplet "${PREFIX}-server" "${SERVER_SIZE}" "server"
 create_droplet "${PREFIX}-database" "${DATABASE_SIZE}" "database"
 
-ruby -rjson -e '
+PREFIX="${PREFIX}" INVENTORY_PATH="${INVENTORY_PATH}" ruby -rjson -e '
   require "open3"
 
   prefix = ENV.fetch("PREFIX")
-  names = %W[#{prefix}-client #{prefix}-server #{prefix}-database]
+  names = ["#{prefix}-client", "#{prefix}-server", "#{prefix}-database"]
   inventory = {}
 
   names.each do |name|
     json, status = Open3.capture2("doctl", "compute", "droplet", "get", name, "--output", "json")
     abort("Unable to fetch droplet #{name}") unless status.success?
-    droplet = JSON.parse(json).fetch(0)
+    droplet = JSON.parse(json)
+    droplet = droplet.fetch(0) if droplet.is_a?(Array)
     public_ip = nil
     private_ip = nil
 
-    Array(droplet["networks"]["v4"]).each do |network|
+    Array(droplet.dig("networks", "v4")).each do |network|
       case network["type"]
       when "public"
         public_ip = network["ip_address"]
@@ -202,12 +203,12 @@ ruby -rjson -e '
       "public_ip" => public_ip,
       "private_ip" => private_ip,
       "size" => droplet["size_slug"],
-      "region" => droplet["region"]["slug"]
+      "region" => droplet.dig("region", "slug")
     }
   end
 
   File.write(ENV.fetch("INVENTORY_PATH"), JSON.pretty_generate(inventory))
-' PREFIX="${PREFIX}" INVENTORY_PATH="${INVENTORY_PATH}"
+'
 
 echo
 echo "Cluster created."

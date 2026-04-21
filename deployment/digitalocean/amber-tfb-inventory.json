@@ -1,0 +1,23 @@
+{
+  "amber-tfb-client": {
+    "id": 566253653,
+    "public_ip": "143.244.156.64",
+    "private_ip": "10.116.16.2",
+    "size": "c-4-intel",
+    "region": "nyc1"
+  },
+  "amber-tfb-server": {
+    "id": 566253676,
+    "public_ip": "143.198.117.121",
+    "private_ip": "10.116.16.3",
+    "size": "c-8-intel",
+    "region": "nyc1"
+  },
+  "amber-tfb-database": {
+    "id": 566253714,
+    "public_ip": "206.189.180.222",
+    "private_ip": "10.116.16.4",
+    "size": "g-4vcpu-16gb-intel",
+    "region": "nyc1"
+  }
+}
