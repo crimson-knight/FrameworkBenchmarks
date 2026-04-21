@@ -137,7 +137,7 @@ VPC_UUID="$(
 
 if [[ -z "${VPC_UUID}" ]]; then
   VPC_UUID="$(
-    doctl vpcs create "${VPC_NAME}" --region "${REGION}" \
+    doctl vpcs create --name "${VPC_NAME}" --region "${REGION}" \
       --description "TFB cluster for Amber benchmarking" --output json |
       ruby -rjson -e '
         data = JSON.parse(STDIN.read)
