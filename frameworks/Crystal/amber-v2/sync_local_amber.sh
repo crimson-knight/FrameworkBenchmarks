@@ -47,7 +47,9 @@ fi
   echo "source=${AMBER_SOURCE}"
   git -C "${AMBER_SOURCE}" rev-parse --abbrev-ref HEAD | sed 's/^/branch=/'
   git -C "${AMBER_SOURCE}" rev-parse HEAD | sed 's/^/commit=/'
-  if [[ -n "$(git -C "${AMBER_SOURCE}" status --short)" ]]; then
+  echo "router_source=internalized"
+  echo "router_path=src/amber/router"
+  if [[ -n "$(git -C "${AMBER_SOURCE}" status --short -- src shard.yml LICENSE)" ]]; then
     echo "dirty=true"
   else
     echo "dirty=false"

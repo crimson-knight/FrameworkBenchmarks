@@ -1,5 +1,7 @@
 source=/Users/crimsonknight/open_source_coding_projects/amber
 branch=experiment/router-performance-lab
 commit=790c7a8d5926ae69d8f3b565a7d63005d45d4f89
-dirty=true
-synced_at=2026-04-21T14:56:29Z
+router_source=internalized
+router_path=src/amber/router
+dirty=false
+synced_at=2026-04-21T15:18:18Z

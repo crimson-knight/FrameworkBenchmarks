@@ -12,4 +12,6 @@ targets:
 
 dependencies:
   amber:
+    # Synced from the local Amber router experiment branch via sync_local_amber.sh.
+    # Amber v2 internalizes the router, so this path dependency is the router under test.
     path: ./vendor/amber
