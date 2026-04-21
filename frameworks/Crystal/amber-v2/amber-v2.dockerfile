@@ -14,6 +14,7 @@ WORKDIR /amber-v2
 COPY config config
 COPY src src
 COPY vendor vendor
+COPY shard.lock shard.lock
 COPY shard.yml shard.yml
 
 RUN shards install --production
