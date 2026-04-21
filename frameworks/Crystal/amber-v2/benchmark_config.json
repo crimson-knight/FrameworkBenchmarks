@@ -1,0 +1,24 @@
+{
+  "framework": "amber-v2",
+  "tests": [{
+    "default": {
+      "json_url": "/json",
+      "plaintext_url": "/plaintext",
+      "port": 8080,
+      "approach": "Realistic",
+      "classification": "Fullstack",
+      "database": "None",
+      "framework": "Amber v2",
+      "language": "Crystal",
+      "flavor": "Beta",
+      "orm": "None",
+      "platform": "None",
+      "webserver": "None",
+      "os": "Linux",
+      "database_os": "Linux",
+      "display_name": "Amber v2-beta",
+      "notes": "Current Amber v2 branch focused on json/plaintext parity.",
+      "versus": "amber"
+    }
+  }]
+}

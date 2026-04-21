@@ -1,0 +1,15 @@
+name: amber_v2
+version: 0.1.0
+
+authors:
+  - Seth Tucker <crimsonknightstudios@gmail.com>
+
+license: MIT
+
+targets:
+  amber_v2:
+    main: src/amber.cr
+
+dependencies:
+  amber:
+    path: ./vendor/amber
