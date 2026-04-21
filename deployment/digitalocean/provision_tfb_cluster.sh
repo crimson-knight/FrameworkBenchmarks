@@ -139,7 +139,11 @@ if [[ -z "${VPC_UUID}" ]]; then
   VPC_UUID="$(
     doctl vpcs create "${VPC_NAME}" --region "${REGION}" \
       --description "TFB cluster for Amber benchmarking" --output json |
-      ruby -rjson -e 'puts JSON.parse(STDIN.read).fetch(0).fetch("id")'
+      ruby -rjson -e '
+        data = JSON.parse(STDIN.read)
+        data = data.fetch(0) if data.is_a?(Array)
+        puts data.fetch("id")
+      '
   )"
 fi
 
