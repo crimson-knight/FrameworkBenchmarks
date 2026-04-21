@@ -126,13 +126,13 @@ trap 'rm -f "${USER_DATA_FILE}"' EXIT
 render_user_data > "${USER_DATA_FILE}"
 
 VPC_UUID="$(
-  doctl vpcs list --output json | ruby -rjson -e '
+  doctl vpcs list --output json | VPC_NAME="${VPC_NAME}" REGION="${REGION}" ruby -rjson -e '
     vpcs = JSON.parse(STDIN.read)
     name = ENV.fetch("VPC_NAME")
     region = ENV.fetch("REGION")
     vpc = vpcs.find { |row| row["name"] == name && row["region"] == region }
     puts vpc["id"] if vpc
-  ' VPC_NAME="${VPC_NAME}" REGION="${REGION}"
+  '
 )"
 
 if [[ -z "${VPC_UUID}" ]]; then
